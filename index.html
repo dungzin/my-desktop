@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060d">
+<title>777 | The Nocturne</title>
+<style>
+:root{
+ --bg:#08060d;--surface:rgba(18,13,26,.88);--surface2:rgba(29,19,41,.72);
+ --line:rgba(190,137,255,.2);--line2:rgba(190,137,255,.42);
+ --violet:#a855f7;--violet2:#c084fc;--pale:#eadcff;--muted:#9d91a9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f4eefb;background:
+ radial-gradient(ellipse at 72% 10%,rgba(116,48,164,.22),transparent 35%),
+ radial-gradient(ellipse at 15% 85%,rgba(74,35,105,.16),transparent 34%),
+ linear-gradient(135deg,#08060d 0%,#100b17 52%,#08060d 100%);
+ font-family:Inter,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+ background-image:linear-gradient(rgba(190,137,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(190,137,255,.07) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+a{color:inherit}
+.layout{max-width:1320px;margin:auto;padding:24px 30px 28px;position:relative}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.identity{display:flex;align-items:center;gap:13px;text-decoration:none}
+.mark{width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--pale);font:22px Georgia,serif;box-shadow:0 0 24px #a855f72a,inset 0 0 18px #a855f71a}
+.wordmark{font: bold 25px Georgia,serif;letter-spacing:7px;color:var(--pale)}
+.submark{font-size:8px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+.header-right{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:10px;letter-spacing:2px}
+.live{display:flex;align-items:center;gap:8px;color:#c8a4ed}
+.dot{width:6px;height:6px;background:#b77aff;border-radius:50%;box-shadow:0 0 12px #b77aff}
+main{display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px;padding-top:28px}
+aside{border-right:1px solid var(--line);padding:10px 22px 10px 0;min-height:610px}
+.nav-label{font-size:9px;letter-spacing:3px;color:#806d91;margin:15px 0 12px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:9px;text-decoration:none;color:#b9adbf;font-size:12px;transition:.18s}
+.nav a:hover,.nav a:focus{outline:none;background:#a855f713;border-color:var(--line2);color:#f3e8ff}
+.nav-icon{width:18px;text-align:center;color:var(--violet2);font-size:16px}
+.aside-note{margin-top:42px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#a855f70a}
+.aside-note b{display:block;font:14px Georgia,serif;color:var(--pale);letter-spacing:1px}
+.aside-note small{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.6}
+.content{min-width:0}
+.hero{min-height:270px;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;padding:35px 38px;display:flex;align-items:center;justify-content:space-between;gap:22px;
+ background:linear-gradient(105deg,rgba(25,15,35,.96),rgba(17,11,24,.72)),radial-gradient(circle at 82% 45%,#6e299344,transparent 34%)}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #b77aff25;border-radius:50%;right:8%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 18px #b77aff08,0 0 0 38px #b77aff05}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{font-size:9px;letter-spacing:4px;color:var(--violet2)}
+h1{font:normal clamp(39px,6vw,69px)/.98 Georgia,serif;letter-spacing:5px;margin:17px 0 12px;color:#f1e5ff;text-shadow:0 0 28px #a855f747}
+.hero p{font-size:12px;line-height:1.8;color:#b6a9bf;max-width:440px;margin:0}
+.hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.action{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:7px;text-decoration:none;font-size:10px;letter-spacing:1.5px;border:1px solid var(--line2);background:#a855f71b;color:#eadcff;transition:.18s}
+.action:hover,.action:focus{outline:none;background:#a855f735;box-shadow:0 0 20px #a855f72b}
+.action.secondary{background:transparent;color:#b5a6c0;border-color:var(--line)}
+sigil{display:block}
+.crest{z-index:1;position:relative;width:160px;height:160px;flex:none;border:1px solid #bb83f65a;border-radius:50%;display:grid;place-items:center;color:#e2c5ff;font:55px Georgia,serif;text-shadow:0 0 24px var(--violet);box-shadow:0 0 48px #8d3dc326,inset 0 0 35px #8d3dc31e}
+.crest:before,.crest:after{content:"";position:absolute;inset:10px;border:1px solid #bb83f63b;border-radius:50%}
+.crest:after{inset:22px;border-style:dashed;opacity:.65}
+.section{margin-top:27px}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:13px}
+.section-head h2{font:normal 14px Georgia,serif;letter-spacing:3px;color:#e5d5f2;margin:0}
+.section-head span{font-size:9px;color:#83738f;letter-spacing:2px}
+.section-head i{height:1px;background:var(--line);flex:1}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.app{min-height:92px;display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:11px;text-decoration:none;background:linear-gradient(140deg,rgba(35,23,48,.82),rgba(15,11,20,.92));transition:.18s}
+.app:hover,.app:focus{outline:none;border-color:var(--violet);transform:translateY(-2px);box-shadow:0 8px 25px #8b36c522}
+.app-icon{width:39px;height:39px;border-radius:9px;display:grid;place-items:center;flex:none;background:#a855f719;border:1px solid #a855f744;color:#dfc2ff;font-size:18px}
+.app strong{font:normal 14px Georgia,serif;letter-spacing:1px;display:block}
+.app small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+footer{display:flex;justify-content:space-between;gap:15px;align-items:center;border-top:1px solid var(--line);margin-top:28px;padding-top:15px;color:#786b83;font-size:9px;letter-spacing:2px}
+#clock{color:#d8b4fe;font-size:11px}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 15px}.nav{flex-direction:row;flex-wrap:wrap}.nav-label,.aside-note{display:none}.nav a{padding:9px 11px}.hero{min-height:245px}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.layout{padding:14px}.header-right .live{display:none}.hero{padding:25px 22px}.crest{width:90px;height:90px;font-size:32px}.crest:after{inset:14px}h1{font-size:42px}.apps{grid-template-columns:1fr}.app{min-height:75px}.nav a{font-size:10px}.submark{letter-spacing:1.5px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<header>
+ <a class="identity" href="#inicio" aria-label="777 início"><div class="mark">✦</div><div><div class="wordmark">777</div><div class="submark">THE NOCTURNE INTERFACE</div></div></a>
+ <div class="header-right"><div class="live"><span class="dot"></span> VIOLET SYSTEM</div><span id="date">-- / -- / ----</span></div>
+</header>
+<main id="inicio">
+ <aside>
+  <div class="nav-label">NAVEGAÇÃO</div>
+  <nav class="nav">
+   <a href="#inicio"><span class="nav-icon">⌂</span> Início</a>
+   <a href="#portais"><span class="nav-icon">✧</span> Portais</a>
+   <a href="https://www.xbox.com/play"><span class="nav-icon">⌁</span> Jogos</a>
+   <a href="https://www.youtube.com/"><span class="nav-icon">▷</span> Mídia</a>
+  </nav>
+  <div class="aside-note"><b>NOCTURNE / 777</b><small>Um refúgio digital entre sombras, símbolos e luz violeta.</small></div>
+ </aside>
+ <section class="content">
+  <section class="hero">
+   <div class="hero-copy">
+    <div class="eyebrow">✧ &nbsp; WELCOME TO YOUR SANCTUARY</div>
+    <h1>ENTER THE<br>UNKNOWN</h1>
+    <p>Seu espaço digital. Uma interface sombria e minimalista, feita para reunir seus atalhos em um só lugar.</p>
+    <div class="hero-actions"><a class="action" href="#portais">ACESSAR PORTAIS &nbsp; ↗</a><a class="action secondary" href="https://www.google.com/">ABRIR PESQUISA</a></div>
+   </div>
+   <div class="crest" aria-hidden="true">777</div>
+  </section>
+  <section class="section" id="portais">
+   <div class="section-head"><h2>PORTAIS</h2><span>SELECIONE UM DESTINO</span><i></i></div>
+   <div class="apps">
+    <a class="app" href="https://www.xbox.com/play"><div class="app-icon">⌁</div><div><strong>GAME PASS</strong><small>Jogos na nuvem e biblioteca</small></div></a>
+    <a class="app" href="https://www.youtube.com/"><div class="app-icon">▷</div><div><strong>YOUTUBE</strong><small>Vídeos, música e canais</small></div></a>
+    <a class="app" href="https://open.spotify.com/"><div class="app-icon">♫</div><div><strong>SPOTIFY</strong><small>Sua trilha sonora</small></div></a>
+    <a class="app" href="https://discord.com/app"><div class="app-icon">◈</div><div><strong>DISCORD</strong><small>Comunidade e conversas</small></div></a>
+    <a class="app" href="https://www.office.com/"><div class="app-icon">▤</div><div><strong>WORKSPACE</strong><small>Documentos e produtividade</small></div></a>
+    <a class="app" href="https://www.google.com/"><div class="app-icon">⌕</div><div><strong>EXPLORE</strong><small>Pesquisar na internet</small></div></a>
+   </div>
+  </section>
+  <footer><span>777 · THE NOCTURNE</span><span id="clock">--:--:--</span><span>GOTHIC / VIOLET / NOIR</span></footer>
+ </section>
+</main>
+</div>
+<script>
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('pt-BR');document.getElementById('date').textContent=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
